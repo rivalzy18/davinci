@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DAVINCI77 | Slot Cheat</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #3b0000, #7a0000, #b30000);
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .container {
+      text-align: center;
+      background: rgba(30, 0, 0, 0.85);
+      padding: 20px;
+      border-radius: 15px;
+      width: 90%;
+      max-width: 420px;
+      box-shadow: 0 0 25px rgba(255,0,0,0.6), 0 0 50px rgba(255,215,0,0.3);
+    }
+
+    /* Logo DAVINCI77 hitam dengan aksen kuning */
+    .logo {
+      font-size: 32px;
+      font-weight: 900;
+      margin-bottom: 18px;
+      color: #000; /* warna utama hitam */
+      letter-spacing: 1px;
+      text-shadow: 
+        2px 2px 0 #ffcc00,   /* bayangan kuning tipis */
+        4px 4px 6px rgba(0,0,0,0.6); /* efek depth */
+    }
+
+    input, button {
+      width: 88%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: none;
+      font-size: 14px;
+      font-family: 'Poppins', sans-serif;
+    }
+    input { text-align: center; }
+    button {
+      background: linear-gradient(45deg,#ffcc00,#ff3300,#ff0000,#ff6699);
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover:not(:disabled) { transform: scale(1.05); }
+    button:disabled {
+      background: #555;
+      cursor: not-allowed;
+    }
+
+    /* Cheat List */
+    .cheats {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      margin: 12px auto;
+      gap: 6px;
+      width: 100%;
+    }
+    .cheat-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      cursor: pointer;
+      padding: 8px 10px;
+      width: 100%;
+      border-radius: 6px;
+      transition: background 0.3s, box-shadow 0.3s;
+    }
+    .cheat-item:nth-child(odd) { background: rgba(255,255,255,0.05); }
+    .cheat-item:nth-child(even) { background: rgba(255,255,255,0.08); }
+    .cheat-item input {
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border: 2px solid #ccc;
+      border-radius: 4px;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.3s;
+    }
+    .cheat-item input:checked {
+      border-color: #ffcc00;
+      background: #ffcc00;
+      box-shadow: 0 0 10px 1px rgba(255, 204, 0, 0.8);
+    }
+    .cheat-item input:checked::after {
+      content: "✔";
+      position: absolute;
+      top: -3px;
+      left: 2px;
+      font-size: 12px;
+      color: #3b0000;
+      font-weight: bold;
+    }
+    .cheat-item.active {
+      background: rgba(255, 204, 0, 0.2) !important;
+      box-shadow: 0 0 12px rgba(255, 204, 0, 0.6);
+    }
+    .cheat-icon {
+      font-size: 16px;
+      width: 22px;
+      text-align: center;
+    }
+
+    /* Halaman Aktivasi */
+    .result { display: none; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 18px;
+      background: #2a0000;
+      border-radius: 8px;
+      overflow: hidden;
+      font-size: 13px;
+    }
+    table th, table td {
+      border: 1px solid #660000;
+      padding: 8px;
+      text-align: left;
+    }
+    table th {
+      background: #800000;
+      font-weight: 600;
+    }
+    .aktif {
+      color: #00ff80;
+      font-weight: bold;
+    }
+    .success {
+      margin-top: 18px;
+      font-weight: bold;
+      font-size: 15px;
+      color: #ffcc00;
+    }
+
+    /* Loading */
+    .loading {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+    .progress-box {
+      width: 90%;
+      background: #2a0000;
+      border-radius: 8px;
+      overflow: hidden;
+      height: 20px;
+      margin-top: 10px;
+    }
+    .progress-bar {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg,#ffcc00,#ff3300,#ff0000,#ff6699);
+      transition: width 0.2s;
+    }
+    .progress-text {
+      margin-top: 8px;
+      font-size: 14px;
+      font-weight: bold;
+      color: #ffcc00;
+    }
+  </style>
+</head>
+<body>
+  <!-- Halaman Form -->
+  <div class="container" id="formPage">
+    <div class="logo">TRITON77</div>
+    <input type="text" id="username" placeholder="Masukkan Username/ID" oninput="cekForm()">
+
+    <div class="cheats">
+      <label class="cheat-item"><input type="checkbox" value="Gates of Olympus 1000" onchange="toggleCheat(this)"> <span class="cheat-icon">⚡</span> Gates of Olympus 1000</label>
+      <label class="cheat-item"><input type="checkbox" value="Starlight Princess" onchange="toggleCheat(this)"> <span class="cheat-icon">✨</span> Starlight Princess</label>
+      <label class="cheat-item"><input type="checkbox" value="Mahjong Ways 1" onchange="toggleCheat(this)"> <span class="cheat-icon">🀄</span> Mahjong Ways 1</label>
+      <label class="cheat-item"><input type="checkbox" value="Mahjong Ways 2" onchange="toggleCheat(this)"> <span class="cheat-icon">🀄</span> Mahjong Ways 2</label>
+      <label class="cheat-item"><input type="checkbox" value="Sweet Bonanza 1000" onchange="toggleCheat(this)"> <span class="cheat-icon">🍬</span> Sweet Bonanza 1000</label>
+      <label class="cheat-item"><input type="checkbox" value="Mahjong Wins 3" onchange="toggleCheat(this)"> <span class="cheat-icon">💀</span> Wild Bandito</label>
+      <label class="cheat-item"><input type="checkbox" value="Wild West Gold" onchange="toggleCheat(this)"> <span class="cheat-icon">🤠</span> Wild Bounty</label>
+      <label class="cheat-item"><input type="checkbox" value="5 Lion Megaways" onchange="toggleCheat(this)"> <span class="cheat-icon">🦁</span> 5 Lion Megaways</label>
+    </div>
+
+    <button id="btnAktif" onclick="aktivasi()" disabled>Aktivasi</button>
+  </div>
+
+  <!-- Halaman Loading -->
+  <div class="container loading" id="loadingPage">
+    <div class="logo">TRITON77</div>
+    <p>Memproses aktivasi cheat...</p>
+    <div class="progress-box">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+    <div class="progress-text" id="progressText">0%</div>
+  </div>
+
+  <!-- Halaman Result -->
+  <div class="container result" id="resultPage">
+    <div class="logo">TRITON77</div>
+    <p id="resUser"></p>
+    <table id="cheatTable">
+      <tr><th>GAME PRAGMATICPLAY</th><th>AKTIVASI</th></tr>
+    </table>
+    <div class="success">CHEAT SUDAH AKTIF SELAMAT BERMAIN</div>
+  </div>
+
+  <script>
+    function cekForm() {
+      const user = document.getElementById('username').value.trim();
+      const ceklist = document.querySelectorAll('.cheats input[type="checkbox"]:checked');
+      document.getElementById('btnAktif').disabled = !(user && ceklist.length > 0);
+    }
+
+    function toggleCheat(el) {
+      cekForm();
+      const parent = el.closest('.cheat-item');
+      if (el.checked) {
+        parent.classList.add("active");
+      } else {
+        parent.classList.remove("active");
+      }
+    }
+
+    function aktivasi() {
+      const user = document.getElementById('username').value.trim();
+      const cheatsDipilih = document.querySelectorAll('.cheats input[type="checkbox"]:checked');
+      const tabel = document.getElementById('cheatTable');
+
+      tabel.innerHTML = '<tr><th>GAME PRAGMATICPLAY</th><th>AKTIVASI</th></tr>';
+
+      cheatsDipilih.forEach(c => {
+        const row = tabel.insertRow();
+        row.insertCell(0).innerText = c.value;
+        row.insertCell(1).innerHTML = '<span class="aktif">AKTIF</span>';
+      });
+
+      document.getElementById('resUser').innerText = "Username : " + user;
+
+      document.getElementById('formPage').style.display = "none";
+      document.getElementById('loadingPage').style.display = "flex";
+
+      let progress = 0;
+      const bar = document.getElementById("progressBar");
+      const text = document.getElementById("progressText");
+
+      const interval = setInterval(() => {
+        progress++;
+        bar.style.width = progress + "%";
+        text.innerText = progress + "%";
+
+        if (progress >= 100) {
+          clearInterval(interval);
+          setTimeout(() => {
+            document.getElementById('loadingPage').style.display = "none";
+            document.getElementById('resultPage').style.display = "block";
+          }, 400);
+        }
+      }, 30);
+    }
+  </script>
+</body>
+</html>
